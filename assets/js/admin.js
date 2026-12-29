@@ -630,3 +630,25 @@ function handleSaveCoupon(e) {
   renderAdminCouponsTable();
   showToast(`Code promo ${code} créé avec succès !`);
 }
+
+// Importation d'image locale depuis l'appareil (Articles & Slides)
+function bindLocalImageUpload(fileInputId, urlInputId) {
+  const fileInput = document.getElementById(fileInputId);
+  const urlInput = document.getElementById(urlInputId);
+  if (!fileInput || !urlInput) return;
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      urlInput.value = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  bindLocalImageUpload('product-image-file', 'product-image-url');
+  bindLocalImageUpload('slide-image-file', 'slide-image-url');
+});
