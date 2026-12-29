@@ -63,6 +63,15 @@ export class SupabaseService {
     return data;
   }
 
+  static async signInWithOAuth(provider) {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: window.location.origin }
+    });
+    if (error) throw error;
+    return data;
+  }
+
   static async signOut() {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;

@@ -1117,6 +1117,21 @@ function initAuthModal() {
   tabLogin?.addEventListener('click', () => setMode(false));
   tabRegister?.addEventListener('click', () => setMode(true));
 
+  modal.querySelectorAll('.oauth-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const provider = btn.getAttribute('data-provider');
+      errorMsg?.classList.add('hidden');
+      try {
+        await SupabaseService.signInWithOAuth(provider);
+      } catch (err) {
+        if (errorMsg) {
+          errorMsg.textContent = err.message || `Erreur de connexion avec ${provider}`;
+          errorMsg.classList.remove('hidden');
+        }
+      }
+    });
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorMsg?.classList.add('hidden');
