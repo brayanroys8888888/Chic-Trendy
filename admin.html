@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration | Chic & Trendy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              rose: '#b96b78',
+              lightRose: '#f4e7e9',
+              cream: '#fdfbfb',
+              gold: '#c59b4e',
+              dark: '#2a2224',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================== -->
+  <!-- MODAL DE CONNEXION ADMIN                   -->
+  <!-- ========================================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/80 backdrop-blur-sm">
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center border border-brand-lightRose">
+      <div class="w-16 h-16 rounded-full overflow-hidden mx-auto mb-4 border-2 border-brand-rose">
+        <img src="assets/images/logo.jpg" alt="Logo" class="w-full h-full object-cover">
+      </div>
+      <h2 class="font-serif text-2xl font-bold text-brand-dark">Espace Manager</h2>
+      <p class="text-xs text-brand-dark/50 mt-1 mb-6">Connectez-vous pour piloter le catalogue et les commandes</p>
+
+      <form id="admin-login-form" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Mot de passe administrateur</label>
+          <input type="password" name="admin_password" placeholder="Mot de passe (démo: chic2026)" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark btn-chic-glow transition-all">
+          Accéder au tableau de bord
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-brand-lightRose/60">
+        <a href="index.html" class="text-xs text-brand-rose hover:underline">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Revenir à la boutique
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CONTENU PRINCIPAL BACK-OFFICE              -->
+  <!-- ========================================== -->
+  <div id="admin-main-content" class="hidden flex-1 flex flex-col">
+    <!-- Header Admin -->
+    <header class="bg-white border-b border-brand-lightRose sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.jpg" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-brand-rose">
+          <span class="font-serif text-lg font-bold text-brand-dark">Chic &amp; Trendy <span class="text-brand-rose font-sans text-xs font-bold px-2 py-0.5 rounded-full bg-brand-rose/10 ml-2">Back-Office</span></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-reset-demo" class="px-3 py-1.5 rounded-lg border border-brand-lightRose text-xs text-brand-dark/70 hover:bg-brand-lightRose/40 transition-colors" title="Réinitialiser avec les données de test">
+            <i class="fa-solid fa-arrows-rotate mr-1"></i> Démo Reset
+          </button>
+          <a href="index.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-brand-lightRose/50 text-xs font-semibold text-brand-dark hover:bg-brand-rose hover:text-white transition-colors">
+            <i class="fa-solid fa-store mr-1"></i> Voir la boutique
+          </a>
+          <button id="admin-logout-btn" class="w-8 h-8 rounded-full hover:bg-red-50 text-brand-dark/60 hover:text-red-600 flex items-center justify-center transition-colors" title="Déconnexion">
+            <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+      <!-- Indicateurs Chiffrés (KPIs) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-white border border-brand-lightRose/80 shadow-sm flex items-center justify-between">
+          <div>
+            <div class="text-xs text-brand-dark/50 uppercase font-semibold">Chiffre d'affaires Encaissé</div>
+            <div id="metric-sales" class="font-serif text-2xl font-bold text-brand-rose mt-1">0 FCFA</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-brand-rose/10 text-brand-rose flex items-center justify-center text-xl">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-brand-lightRose/80 shadow-sm flex items-center justify-between">
+          <div>
+            <div class="text-xs text-brand-dark/50 uppercase font-semibold">Commandes Récentes</div>
+            <div id="metric-orders" class="font-serif text-2xl font-bold text-brand-dark mt-1">0</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-yellow-50 text-brand-gold flex items-center justify-center text-xl">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-brand-lightRose/80 shadow-sm flex items-center justify-between">
+          <div>
+            <div class="text-xs text-brand-dark/50 uppercase font-semibold">Articles au Catalogue</div>
+            <div id="metric-products" class="font-serif text-2xl font-bold text-brand-dark mt-1">0</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre de navigation des onglets -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-lightRose pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-tab="products" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-rose text-white transition-all">
+            <i class="fa-solid fa-shirt mr-1.5"></i> Produits &amp; Variantes
+          </button>
+          <button data-tab="orders" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-brand-dark/70 hover:bg-brand-lightRose/40 transition-all">
+            <i class="fa-solid fa-truck-fast mr-1.5"></i> Commandes &amp; Paiements
+          </button>
+          <button data-tab="hero" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-brand-dark/70 hover:bg-brand-lightRose/40 transition-all">
+            <i class="fa-solid fa-images mr-1.5"></i> Carrousel Hero
+          </button>
+          <button data-tab="coupons" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-brand-dark/70 hover:bg-brand-lightRose/40 transition-all">
+            <i class="fa-solid fa-tags mr-1.5"></i> Codes Promo Réels
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-add-product" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-rose transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Nouvel Article</span>
+          </button>
+          <button id="btn-add-slide" class="hidden px-4 py-2 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Nouvelle Slide</span>
+          </button>
+          <button id="btn-add-coupon" class="hidden px-4 py-2 rounded-xl bg-brand-gold text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Nouveau Code Promo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- VUE 1 : CATALOGUE PRODUITS -->
+      <div id="admin-products-view" class="bg-white rounded-2xl border border-brand-lightRose shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-brand-lightRose/30 border-b border-brand-lightRose text-[11px] uppercase tracking-wider text-brand-dark/60 font-bold">
+              <tr>
+                <th class="p-4">Article</th>
+                <th class="p-4">Prix de base</th>
+                <th class="p-4">Disponibilité</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <!-- Rendu via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VUE 2 : COMMANDES -->
+      <div id="admin-orders-view" class="hidden bg-white rounded-2xl border border-brand-lightRose shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-brand-lightRose/30 border-b border-brand-lightRose text-[11px] uppercase tracking-wider text-brand-dark/60 font-bold">
+              <tr>
+                <th class="p-4">N° Commande</th>
+                <th class="p-4">Client &amp; Destination</th>
+                <th class="p-4">Montant &amp; Mode</th>
+                <th class="p-4">Statut Commande</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <!-- Rendu via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VUE 3 : GESTION DU CARROUSEL HERO -->
+      <div id="admin-hero-view" class="hidden bg-white rounded-2xl border border-brand-lightRose shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-brand-lightRose/30 border-b border-brand-lightRose text-[11px] uppercase tracking-wider text-brand-dark/60 font-bold">
+              <tr>
+                <th class="p-4">Aperçu &amp; Titre</th>
+                <th class="p-4">Badge &amp; Offre</th>
+                <th class="p-4">Prix Mis en Avant</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-hero-tbody">
+              <!-- Rendu via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VUE 4 : GESTION DES CODES PROMOS RÉELS -->
+      <div id="admin-coupons-view" class="hidden bg-white rounded-2xl border border-brand-lightRose shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-brand-lightRose/30 border-b border-brand-lightRose text-[11px] uppercase tracking-wider text-brand-dark/60 font-bold">
+              <tr>
+                <th class="p-4">Code Promo</th>
+                <th class="p-4">Type &amp; Valeur</th>
+                <th class="p-4">Panier Minimum</th>
+                <th class="p-4">Statut</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-coupons-tbody">
+              <!-- Rendu via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL FORMULAIRE PRODUIT (AJOUT / EDIT)    -->
+  <!-- ========================================== -->
+  <div id="admin-product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm"></div>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto z-10 border border-brand-lightRose p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-brand-lightRose">
+        <h3 id="form-modal-title" class="font-serif text-xl font-bold text-brand-dark">Édition Article</h3>
+        <button id="btn-close-product-form" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-brand-dark">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="admin-product-form" class="space-y-4 pt-4">
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Titre de l'article *</label>
+          <input type="text" name="title" required placeholder="ex: Eau de Parfum Rose Damas" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Catégorie *</label>
+            <select name="category_id" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+              <option value="cat-parfums">Parfums</option>
+              <option value="cat-perruques">Perruques &amp; Mèches</option>
+              <option value="cat-chaussures">Chaussures</option>
+              <option value="cat-vetements">Vêtements</option>
+              <option value="cat-accessoires">Sacs &amp; Accessoires</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Genre Cible *</label>
+            <select name="gender" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+              <option value="femme">Femme</option>
+              <option value="homme">Homme</option>
+              <option value="mixte">Unisexe / Mixte</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Prix de base (FCFA) *</label>
+            <input type="number" name="base_price" required placeholder="35000" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Prix Promo (facultatif)</label>
+            <input type="number" name="promo_price" placeholder="Laisser vide si pas de promo" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">URL de l'image principale</label>
+          <input type="url" name="image_url" placeholder="https://..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Description concise</label>
+          <textarea name="description" rows="3" placeholder="Notes olfactives, composition, détails de confection..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose"></textarea>
+        </div>
+
+        <!-- Déclinaisons & Stock -->
+        <div class="pt-3 border-t border-brand-lightRose">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-brand-dark/70">
+              Déclinaisons &amp; Stocks dédiés :
+            </label>
+            <button type="button" id="btn-add-variant-row" class="text-xs font-semibold text-brand-rose hover:underline">
+              + Ajouter une déclinaison
+            </button>
+          </div>
+          
+          <div id="variants-rows-container" class="space-y-2">
+            <!-- Lignes de déclinaisons injectées par admin.js -->
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+            Enregistrer le produit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL FORMULAIRE HERO SLIDE                -->
+  <!-- ========================================== -->
+  <div id="admin-slide-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm"></div>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto z-10 border border-brand-lightRose p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-brand-lightRose">
+        <h3 id="slide-modal-title" class="font-serif text-xl font-bold text-brand-dark">Gestion Slide Hero</h3>
+        <button id="btn-close-slide-form" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-brand-dark">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="admin-slide-form" class="space-y-4 pt-4">
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Titre Principal *</label>
+          <input type="text" name="title" required placeholder="ex: Parfums d'Orient & Élixirs Rares" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Sous-titre / Promesse *</label>
+          <input type="text" name="subtitle" required placeholder="ex: Jusqu'à -15% sur la sélection Oud & Rose" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Badge d'accroche *</label>
+            <input type="text" name="badge" required placeholder="ex: Offre Exclusive 2026" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Couleur Badge</label>
+            <select name="badgeColor" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+              <option value="bg-brand-rose text-white">Rose Emblématique</option>
+              <option value="bg-brand-gold text-white">Doré Précieux</option>
+              <option value="bg-brand-dark text-white">Noir Luxe</option>
+              <option value="bg-emerald-600 text-white">Vert Émeraude</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Prix affiché *</label>
+            <input type="text" name="priceTag" required placeholder="ex: Dès 31 500 FCFA" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Ancien Prix barré (facultatif)</label>
+            <input type="text" name="oldPrice" placeholder="ex: 35 000 FCFA" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">URL de l'image de fond (HD) *</label>
+          <input type="url" name="image" required placeholder="https://images.unsplash.com/..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Libellé du Bouton</label>
+            <input type="text" name="buttonText" placeholder="ex: Découvrir la Fragrance" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Produit Lié (clic action)</label>
+            <select name="productId" id="slide-product-select" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+              <!-- Rempli dynamiquement par admin.js -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Texte descriptif court</label>
+          <textarea name="promoText" rows="2" placeholder="Profitez de nos fragrances longue tenue..." class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <input type="checkbox" name="isActive" id="slide-is-active" checked class="rounded text-brand-rose focus:ring-brand-rose">
+          <label for="slide-is-active" class="text-xs font-semibold text-brand-dark/80">Afficher cette slide dans le carrousel actif</label>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+            Enregistrer la Slide
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL FORMULAIRE CODE PROMO                -->
+  <!-- ========================================== -->
+  <div id="admin-coupon-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm"></div>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[92vh] overflow-y-auto z-10 border border-brand-lightRose p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-brand-lightRose">
+        <h3 id="coupon-modal-title" class="font-serif text-xl font-bold text-brand-dark">Nouveau Code Promo</h3>
+        <button id="btn-close-coupon-form" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-brand-dark">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="admin-coupon-form" class="space-y-4 pt-4">
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Code Promo * (ex: CHIC15, NOEL2026)</label>
+          <input type="text" name="code" required placeholder="CODE" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose uppercase">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Type de Réduction *</label>
+            <select name="discount_type" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+              <option value="percentage">Pourcentage (%)</option>
+              <option value="fixed">Montant Fixe (FCFA)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Valeur Réduction *</label>
+            <input type="number" name="discount_value" required placeholder="ex: 15 ou 5000" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Panier Minimum d'Achat (FCFA)</label>
+          <input type="number" name="min_order_amount" placeholder="0" class="w-full text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+          <input type="checkbox" name="is_active" id="coupon-is-active" checked class="rounded text-brand-rose focus:ring-brand-rose">
+          <label for="coupon-is-active" class="text-xs font-semibold text-brand-dark/80">Code promo actif et utilisable dès maintenant</label>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-gold text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+            Créer le Code Promo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+@layer base {
+  :root {
+    --color-primary: #b96b78;
+    --color-gold: #c59b4e;
+    --color-cream: #fdfbfb;
+    --color-dark: #2a2325;
+  }
+}
+
+/* Animations et transitions douces */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar personnalisée chic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fdfbfb;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5c3c8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b96b78;
+}
+
+/* Effet halo doré pour les boutons d'appel à l'action */
+.btn-gold-glow {
+  box-shadow: 0 4px 20px -2px rgba(197, 155, 78, 0.35);
+}
+.btn-gold-glow:hover {
+  box-shadow: 0 6px 25px 0px rgba(197, 155, 78, 0.5);
+}
+
+.btn-chic-glow {
+  box-shadow: 0 4px 20px -2px rgba(185, 107, 120, 0.35);
+}
+.btn-chic-glow:hover {
+  box-shadow: 0 6px 25px 0px rgba(185, 107, 120, 0.5);
+}
+
+/* Ambiance de Noël */
+.christmas-banner {
+  background: linear-gradient(90deg, #8b1e2b 0%, #b96b78 50%, #1d4e3e 100%);
+}
+
+#snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: fixed;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 6px rgba(197, 155, 78, 0.45);
+  user-select: none;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(30px) rotate(360deg);
+    opacity: 0;
+  }
+}

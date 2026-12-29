@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chic & Trendy | Parfums, Perruques, Mode & Accessoires</title>
+  
+  <!-- Fonts Google : Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Pro Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS Play CDN avec configuration des teintes Chic & Trendy -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              rose: '#b96b78',      // Vieux rose chic du logo
+              lightRose: '#f4e7e9', // Rose poudré clair
+              cream: '#fdfbfb',     // Fond immaculé
+              gold: '#c59b4e',      // Or précieux du logo
+              dark: '#2a2224',      // Noir doux / charbon élégant
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(110vh) translateX(30px) rotate(360deg); opacity: 0; }
+    }
+    .snowflake { animation: snowfall linear infinite; }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased min-h-screen flex flex-col selection:bg-brand-rose selection:text-white pb-16 md:pb-0">
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- BARRE D'ANNONCES HAUT DE PAGE (NOËL) -->
+  <div class="christmas-banner text-white text-[11px] py-2 px-4 text-center font-medium tracking-widest uppercase flex items-center justify-center gap-2 shadow-sm" style="background: linear-gradient(90deg, #8b1e2b 0%, #b96b78 50%, #1d4e3e 100%);">
+    <span>🎄 Joyeux Noël avec Chic &amp; Trendy ✨ — Emballage cadeau prestige offert &amp; Livraison express 🎁</span>
+  </div>
+
+  <!-- HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-brand-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- LOGO OFFICIEL -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-brand-gold/60 group-hover:border-brand-rose transition-all shadow-sm">
+          <img src="assets/images/logo.jpg" alt="Logo Chic &amp; Trendy" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-2xl font-bold tracking-tight text-brand-dark group-hover:text-brand-rose transition-colors">
+              Chic <span class="text-brand-gold">&amp;</span> Trendy
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-700 text-white shadow-sm">🎄 Noël</span>
+          </div>
+          <span class="text-[9px] uppercase tracking-widest text-brand-dark/50 -mt-1 font-semibold">Haute Sélection • Édition Fêtes</span>
+        </div>
+      </a>
+
+      <!-- FILTRES GENRE RAPIDES (CENTER) -->
+      <div class="hidden md:flex items-center p-1 bg-brand-lightRose/40 rounded-full border border-brand-lightRose/70 text-xs font-semibold">
+        <button data-gender="all" class="gender-filter-btn px-4 py-1.5 rounded-full bg-brand-rose text-white transition-all">Tous</button>
+        <button data-gender="femme" class="gender-filter-btn px-4 py-1.5 rounded-full text-brand-dark/70 hover:text-brand-rose transition-all">Femme</button>
+        <button data-gender="homme" class="gender-filter-btn px-4 py-1.5 rounded-full text-brand-dark/70 hover:text-brand-rose transition-all">Homme</button>
+      </div>
+
+      <!-- RECHERCHE & ACTIONS (RIGHT) -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-xl justify-end">
+        <span class="hidden lg:inline-flex items-center gap-1 text-[11px] text-brand-dark/60 whitespace-nowrap">
+          <i class="fa-solid fa-location-dot text-brand-rose"></i>
+          Livraison : <strong class="text-brand-dark">Cameroun</strong>
+        </span>
+
+        <!-- Champ recherche bureau style marketplace -->
+        <div class="relative hidden sm:flex flex-1 max-w-sm items-center">
+          <input type="text" id="search-input" placeholder="Parfum, perruque, robe..." class="w-full pl-4 pr-11 py-2 text-xs rounded-full bg-brand-lightRose/25 border border-brand-rose/40 focus:outline-none focus:border-brand-rose focus:bg-white transition-all">
+          <span class="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-7 rounded-full bg-brand-rose text-white flex items-center justify-center pointer-events-none">
+            <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+          </span>
+        </div>
+
+        <!-- Wishlist Icon -->
+        <button id="wishlist-toggle-btn" class="relative w-10 h-10 rounded-full hover:bg-brand-lightRose/40 flex items-center justify-center text-brand-dark transition-colors" title="Liste de souhaits">
+          <i class="fa-regular fa-heart text-base"></i>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-gold text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-toggle-btn" class="relative px-3.5 py-2 rounded-full bg-brand-rose/10 hover:bg-brand-rose text-brand-rose hover:text-white flex items-center gap-2 transition-all font-medium text-xs shadow-sm">
+          <i class="fa-solid fa-bag-shopping text-sm"></i>
+          <span class="hidden sm:inline font-semibold">Panier</span>
+          <span id="cart-badge" class="hidden px-1.5 py-0.5 rounded-full bg-brand-rose text-white text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION CARROUSEL HAUTE COUTURE -->
+  <section class="relative bg-brand-dark overflow-hidden h-[300px] sm:h-[360px] lg:h-[400px]">
+    <!-- Conteneur des slides injectées dynamiquement par app.js -->
+    <div id="hero-slides-wrapper" class="relative w-full h-full">
+      <!-- Slides gérées par app.js -->
+    </div>
+
+    <!-- Contrôles Flèches (Précédent / Suivant) -->
+    <button id="hero-prev-btn" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 backdrop-blur-md hover:bg-brand-rose text-white items-center justify-center transition-all border border-white/20 hover:border-brand-rose shadow-lg" title="Offre précédente">
+      <i class="fa-solid fa-chevron-left text-sm"></i>
+    </button>
+    
+    <button id="hero-next-btn" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/20 backdrop-blur-md hover:bg-brand-rose text-white items-center justify-center transition-all border border-white/20 hover:border-brand-rose shadow-lg" title="Offre suivante">
+      <i class="fa-solid fa-chevron-right text-sm"></i>
+    </button>
+
+    <!-- Indicateurs Points (Dots) -->
+    <div id="hero-carousel-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      <!-- Points générés par app.js -->
+    </div>
+  </section>
+
+  <!-- BARRE DE RECHERCHE & FILTRE GENRE MOBILE -->
+  <div class="sm:hidden px-4 py-2.5 bg-white border-b border-brand-lightRose/70 flex flex-col gap-2">
+    <div class="relative w-full">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-brand-dark/40 text-xs"></i>
+      <input type="text" id="search-input-mobile" placeholder="Rechercher parfum, perruque..." class="w-full pl-9 pr-3 py-2 text-xs rounded-full bg-brand-lightRose/30 border border-brand-lightRose focus:outline-none focus:border-brand-rose focus:bg-white transition-all">
+    </div>
+    <div class="flex items-center justify-between p-1 bg-brand-lightRose/40 rounded-full border border-brand-lightRose/70 text-xs font-semibold">
+      <button data-gender="all" class="gender-filter-btn flex-1 py-1 text-center rounded-full bg-brand-rose text-white transition-all text-[11px]">Tous</button>
+      <button data-gender="femme" class="gender-filter-btn flex-1 py-1 text-center rounded-full text-brand-dark/70 hover:text-brand-rose transition-all text-[11px]">Femme</button>
+      <button data-gender="homme" class="gender-filter-btn flex-1 py-1 text-center rounded-full text-brand-dark/70 hover:text-brand-rose transition-all text-[11px]">Homme</button>
+    </div>
+  </div>
+
+  <!-- CATÉGORIES / NAVIGATION RAPIDE -->
+  <section class="py-5 sm:py-8 bg-white border-b border-brand-lightRose/60" id="catalogue">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-serif text-lg sm:text-2xl font-bold text-brand-dark">Nos Univers de Prestige</h2>
+          <p class="text-[11px] sm:text-xs text-brand-dark/50">Sélectionnez un rayon pour filtrer nos créations</p>
+        </div>
+        <!-- Tri -->
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <span class="text-xs text-brand-dark/60">Trier par :</span>
+          <select id="sort-select" class="text-xs bg-brand-lightRose/20 border border-brand-lightRose rounded-lg px-3 py-1.5 focus:outline-none focus:border-brand-rose text-brand-dark font-medium">
+            <option value="featured">Populaire / Mis en avant</option>
+            <option value="price_asc">Prix croissant</option>
+            <option value="price_desc">Prix décroissant</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pills des Catégories avec scroll tactile agréable -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="categories-container">
+        <!-- Généré dynamiquement en JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- GRILLE DES PRODUITS STYLE MARKETPLACE (2 COL MOBILE, 5 COL DESKTOP) -->
+  <main class="flex-1 py-5 sm:py-8">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-3 sm:mb-5">
+        <h2 class="font-serif text-base sm:text-xl font-bold text-brand-dark">Vous aimerez aussi</h2>
+        <span id="products-count" class="text-[11px] font-semibold text-brand-dark/60 uppercase tracking-wider">Chargement...</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5" id="products-grid">
+        <!-- Produits injectés par app.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER ÉLÉGANT -->
+  <footer class="bg-brand-dark text-white pt-16 pb-8 border-t-2 border-brand-gold/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+      <div class="rounded-2xl p-4 sm:p-5 text-center border border-brand-gold/30 bg-white/5 backdrop-blur-sm">
+        <p class="font-serif text-base sm:text-lg text-brand-gold font-semibold">✨ Joyeux Noël &amp; Belles Fêtes de fin d'année avec Chic &amp; Trendy 🎄</p>
+        <p class="text-xs text-white/70 mt-1">Offrez l'élégance à vos proches — Emballage cadeau prestige offert sur toutes vos commandes 🎁</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.jpg" alt="Logo" class="w-10 h-10 rounded-full border border-brand-gold">
+          <span class="font-serif text-xl font-bold text-white">Chic &amp; Trendy</span>
+        </div>
+        <p class="text-xs text-white/60 leading-relaxed">
+          Votre référence luxe et tendance pour les parfums originaux, les perruques haute couture, les souliers et la maroquinerie.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-sm font-bold text-brand-gold mb-3 uppercase tracking-wider">Univers</h4>
+        <ul class="text-xs space-y-2 text-white/70">
+          <li><a href="#catalogue" class="hover:text-brand-rose transition-colors">Parfums de Luxe</a></li>
+          <li><a href="#catalogue" class="hover:text-brand-rose transition-colors">Perruques &amp; Mèches HD</a></li>
+          <li><a href="#catalogue" class="hover:text-brand-rose transition-colors">Chaussures Homme &amp; Femme</a></li>
+          <li><a href="#catalogue" class="hover:text-brand-rose transition-colors">Sacs &amp; Accessoires</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-sm font-bold text-brand-gold mb-3 uppercase tracking-wider">Moyens de Paiement</h4>
+        <div class="space-y-2 text-xs text-white/70">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+            <span>MTN Mobile Money (via Fapshi)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            <span>Orange Money (via SasPay)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Paiement Cash à la livraison</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-sm font-bold text-brand-gold mb-3 uppercase tracking-wider">Contact &amp; Assistance</h4>
+        <p class="text-xs text-white/70 leading-relaxed mb-3">
+          Une question sur une taille ou une commande ? Notre service client vous accompagne 7j/7.
+        </p>
+        <a href="https://wa.me/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>Assistance WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/40 gap-4">
+      <p>&copy; 2026 Chic &amp; Trendy. Tous droits réservés.</p>
+      <div class="flex items-center gap-4">
+        <span>Votre style, notre priorité</span>
+        <!-- Discrète serrure réservée à l'équipe gérante -->
+        <a href="admin.html" class="opacity-20 hover:opacity-80 transition-opacity text-white/50 text-xs" title="Accès Sécurisé" aria-label="Accès Collaborateur">
+          <i class="fa-solid fa-lock"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODAL DÉTAILS PRODUIT & SÉLECTEUR DE DÉCLINAISONS -->
+  <!-- ======================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div id="product-modal-backdrop" class="fixed inset-0 bg-brand-dark/70 backdrop-blur-sm transition-opacity"></div>
+    
+    <!-- Modal Dialog -->
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto z-10 border border-brand-lightRose p-6 sm:p-8">
+      <button id="close-product-modal-btn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-brand-rose hover:text-white flex items-center justify-center text-brand-dark transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div id="modal-content-area">
+        <!-- Rendu injecté via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TIROIR LATÉRAL WISHLIST (FAVORIS) SANS RECHARGEMENT       -->
+  <!-- ======================================================== -->
+  <div id="wishlist-overlay" class="hidden fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-50 transition-opacity"></div>
+
+  <div id="wishlist-drawer" class="fixed top-0 right-0 bottom-0 w-full sm:w-[420px] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header Drawer Wishlist -->
+    <div class="p-5 border-b border-brand-lightRose flex items-center justify-between bg-brand-cream">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-heart text-brand-rose text-lg"></i>
+        <h3 class="font-serif text-lg font-bold text-brand-dark">Mes Coups de Cœur</h3>
+        <span id="wishlist-count-text" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-lightRose text-brand-rose">0 article</span>
+      </div>
+      <button id="close-wishlist-btn" class="w-8 h-8 rounded-full hover:bg-brand-lightRose/50 flex items-center justify-center text-brand-dark transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Items List Wishlist -->
+    <div class="flex-1 overflow-y-auto" id="wishlist-items-list">
+      <!-- Rendu dynamique via app.js -->
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- PANIER LATÉRAL (OFF-CANVAS CART DRAWER) SANS RECHARGEMENT -->
+  <!-- ======================================================== -->
+  <div id="cart-overlay" class="hidden fixed inset-0 bg-brand-dark/60 backdrop-blur-sm z-50 transition-opacity"></div>
+
+  <div id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full sm:w-[420px] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header Drawer -->
+    <div class="p-5 border-b border-brand-lightRose flex items-center justify-between bg-brand-cream">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-bag-shopping text-brand-rose text-lg"></i>
+        <h3 class="font-serif text-lg font-bold text-brand-dark">Mon Panier Chic</h3>
+      </div>
+      <button id="close-cart-btn" class="w-8 h-8 rounded-full hover:bg-brand-lightRose/50 flex items-center justify-center text-brand-dark transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Items List -->
+    <div class="flex-1 overflow-y-auto" id="cart-items-list">
+      <!-- Rendu dynamique via app.js -->
+    </div>
+
+    <!-- Footer Drawer (Sous-total & Passer à la caisse) -->
+    <div class="p-5 border-t border-brand-lightRose bg-brand-cream/60 space-y-3">
+      <div class="flex justify-between text-xs text-brand-dark/70">
+        <span>Sous-total articles :</span>
+        <span id="cart-subtotal" class="font-semibold text-brand-dark">0 FCFA</span>
+      </div>
+      <div class="flex justify-between text-xs text-brand-dark/50">
+        <span>Livraison :</span>
+        <span>Calculée à l'étape suivante</span>
+      </div>
+      <div class="pt-2 border-t border-brand-lightRose/80 flex justify-between items-baseline">
+        <span class="font-serif font-bold text-brand-dark text-sm">Total estimé :</span>
+        <span id="cart-total" class="font-serif text-xl font-bold text-brand-rose">0 FCFA</span>
+      </div>
+
+      <button id="btn-proceed-checkout" class="w-full py-3.5 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark btn-chic-glow transition-all flex items-center justify-center gap-2">
+        <span>Passer la commande</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL TUNNEL DE PAIEMENT CHECKOUT (FAPSHI / SASPAY / CASH) -->
+  <!-- ======================================================== -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-brand-dark/75 backdrop-blur-sm"></div>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto z-10 border border-brand-lightRose p-6 sm:p-8">
+      <button id="btn-close-checkout" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-brand-rose hover:text-white flex items-center justify-center text-brand-dark transition-colors">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs uppercase font-bold tracking-widest text-brand-gold">Validation Sécurisée</span>
+        <h2 class="font-serif text-2xl font-bold text-brand-dark mt-1">Finaliser ma commande</h2>
+      </div>
+
+      <form id="checkout-form" class="space-y-6">
+        <!-- Informations Client -->
+        <div class="space-y-3">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-dark/70 flex items-center gap-2">
+            <i class="fa-solid fa-user text-brand-rose text-xs"></i> Vos coordonnées
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-dark/70 mb-1">Nom complet *</label>
+              <input type="text" name="customer_name" required placeholder="ex: Diane Kouam" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-dark/70 mb-1">Numéro Téléphone (Mobile Money) *</label>
+              <input type="tel" name="customer_phone" required placeholder="ex: 699123456 ou 677890123" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-brand-dark/70 mb-1">Adresse Email (facultatif)</label>
+            <input type="email" name="customer_email" placeholder="Pour recevoir votre reçu" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+        </div>
+
+        <!-- Adresse de Livraison -->
+        <div class="space-y-3 pt-2">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-dark/70 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-brand-rose text-xs"></i> Lieu de Livraison
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-dark/70 mb-1">Ville *</label>
+              <select name="delivery_city" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+                <option value="Douala">Douala</option>
+                <option value="Yaoundé">Yaoundé</option>
+                <option value="Bafoussam">Bafoussam</option>
+                <option value="Kribi">Kribi</option>
+                <option value="Autre ville">Autre ville</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-brand-dark/70 mb-1">Quartier &amp; Repères précis *</label>
+              <input type="text" name="delivery_address" required placeholder="ex: Bonapriso, face pharmacie" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+            </div>
+          </div>
+        </div>
+
+        <!-- Choix du Moyen de Paiement -->
+        <div class="space-y-3 pt-2">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-brand-dark/70 flex items-center gap-2">
+            <i class="fa-solid fa-credit-card text-brand-rose text-xs"></i> Moyen de paiement
+          </h4>
+          
+          <div class="grid grid-cols-1 gap-2.5">
+            <!-- Fapshi (MTN) -->
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-brand-lightRose hover:border-brand-rose cursor-pointer transition-all has-[:checked]:border-brand-rose has-[:checked]:bg-brand-rose/5">
+              <input type="radio" name="payment_method" value="fapshi_mtn" checked class="text-brand-rose focus:ring-brand-rose">
+              <div class="w-8 h-8 rounded-lg bg-yellow-400 text-brand-dark flex items-center justify-center font-bold text-xs">
+                MTN
+              </div>
+              <div class="flex-1">
+                <div class="text-xs font-bold text-brand-dark">MTN Mobile Money</div>
+                <div class="text-[10px] text-brand-dark/50">Traitement sécurisé instantané via Fapshi</div>
+              </div>
+            </label>
+
+            <!-- SasPay (Orange) -->
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-brand-lightRose hover:border-brand-rose cursor-pointer transition-all has-[:checked]:border-brand-rose has-[:checked]:bg-brand-rose/5">
+              <input type="radio" name="payment_method" value="saspay_orange" class="text-brand-rose focus:ring-brand-rose">
+              <div class="w-8 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center font-bold text-xs">
+                OM
+              </div>
+              <div class="flex-1">
+                <div class="text-xs font-bold text-brand-dark">Orange Money</div>
+                <div class="text-[10px] text-brand-dark/50">Traitement officiel direct via SasPay REST API</div>
+              </div>
+            </label>
+
+            <!-- Cash on Delivery -->
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-brand-lightRose hover:border-brand-rose cursor-pointer transition-all has-[:checked]:border-brand-rose has-[:checked]:bg-brand-rose/5">
+              <input type="radio" name="payment_method" value="cash_on_delivery" class="text-brand-rose focus:ring-brand-rose">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </div>
+              <div class="flex-1">
+                <div class="text-xs font-bold text-brand-dark">Paiement Cash à la Livraison</div>
+                <div class="text-[10px] text-brand-dark/50">Réglez en espèces à la réception de votre colis</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Code Promo Réel -->
+        <div class="space-y-1.5 pt-1">
+          <label class="block text-[11px] font-semibold text-brand-dark/70">Avez-vous un code privilège / promo ?</label>
+          <div class="flex gap-2">
+            <input type="text" id="checkout-coupon-input" placeholder="ex: CHIC10 ou BIENVENUE5000" class="flex-1 text-xs px-3.5 py-2 rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose uppercase">
+            <button type="button" id="btn-apply-coupon" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-xs font-semibold hover:bg-brand-rose transition-colors">
+              Appliquer
+            </button>
+          </div>
+          <div id="checkout-coupon-msg" class="text-[11px] hidden"></div>
+        </div>
+
+        <!-- Récapitulatif Tarifaire -->
+        <div class="p-4 rounded-2xl bg-brand-lightRose/30 border border-brand-lightRose space-y-2">
+          <div class="flex justify-between text-xs text-brand-dark/70">
+            <span>Total Produits :</span>
+            <span id="checkout-subtotal" class="font-bold">0 FCFA</span>
+          </div>
+          <div id="checkout-discount-row" class="hidden flex justify-between text-xs text-emerald-700 font-semibold">
+            <span>Réduction Promo :</span>
+            <span id="checkout-discount-val">-0 FCFA</span>
+          </div>
+          <div class="flex justify-between text-xs text-brand-dark/70">
+            <span>Frais d'expédition locale :</span>
+            <span id="checkout-shipping" class="font-bold">1 500 FCFA</span>
+          </div>
+          <div class="pt-2 border-t border-brand-lightRose/80 flex justify-between items-baseline">
+            <span class="font-serif font-bold text-brand-dark text-sm">Montant Total :</span>
+            <span id="checkout-total" class="font-serif text-2xl font-bold text-brand-rose">0 FCFA</span>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-confirm-order" class="w-full py-4 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark btn-chic-glow transition-all flex items-center justify-center gap-2">
+          <span>Confirmer et Payer</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL SUCCÈS COMMANDE -->
+  <!-- ======================================================== -->
+  <div id="order-success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-brand-dark/80 backdrop-blur-sm"></div>
+
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center z-10 border border-brand-lightRose">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <span class="text-xs uppercase font-bold tracking-widest text-brand-gold">Félicitations</span>
+      <h3 class="font-serif text-2xl font-bold text-brand-dark mt-1">Commande Confirmée !</h3>
+      <p class="text-xs text-brand-dark/60 mt-2">Merci pour votre confiance chez Chic &amp; Trendy. Votre commande est en cours de préparation.</p>
+
+      <div class="my-6 p-4 rounded-2xl bg-brand-cream border border-brand-lightRose text-left text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-brand-dark/50">Numéro de commande :</span>
+          <span id="success-order-num" class="font-bold text-brand-dark">CT-2026-XXXX</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-brand-dark/50">Montant réglé :</span>
+          <span id="success-total" class="font-bold text-brand-rose">0 FCFA</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-brand-dark/50">Passerelle :</span>
+          <span id="success-payment-info" class="font-medium text-brand-dark">Fapshi / SasPay</span>
+        </div>
+      </div>
+
+      <button id="close-success-btn" class="w-full py-3.5 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-all">
+        Retourner à la boutique
+      </button>
+    </div>
+  </div>
+
+  <!-- BARRE DE NAVIGATION MOBILE FIXE (STYLE MARKETPLACE) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-brand-lightRose flex items-center justify-around py-1.5 px-2 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+    <button id="mobile-nav-home" class="flex flex-col items-center gap-0.5 text-brand-rose text-[10px] font-semibold px-3 py-1">
+      <i class="fa-solid fa-house text-base"></i>
+      <span>Accueil</span>
+    </button>
+    <button id="mobile-nav-cats" class="flex flex-col items-center gap-0.5 text-brand-dark/60 hover:text-brand-rose text-[10px] font-medium px-3 py-1">
+      <i class="fa-solid fa-border-all text-base"></i>
+      <span>Catégories</span>
+    </button>
+    <button id="mobile-nav-cart" class="relative flex flex-col items-center gap-0.5 text-brand-dark/60 hover:text-brand-rose text-[10px] font-medium px-3 py-1">
+      <i class="fa-solid fa-bag-shopping text-base"></i>
+      <span>Panier</span>
+    </button>
+    <button id="mobile-nav-wish" class="relative flex flex-col items-center gap-0.5 text-brand-dark/60 hover:text-brand-rose text-[10px] font-medium px-3 py-1">
+      <i class="fa-regular fa-heart text-base"></i>
+      <span>Favoris</span>
+    </button>
+  </nav>
+
+  <!-- JS PRINCIPAL MODULAIRE -->
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
