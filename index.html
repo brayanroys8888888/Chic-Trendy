@@ -97,6 +97,12 @@
           </span>
         </div>
 
+        <!-- Compte / Connexion -->
+        <button id="auth-toggle-btn" class="relative px-3 py-2 rounded-full hover:bg-brand-lightRose/40 flex items-center gap-1.5 text-brand-dark transition-colors text-xs font-medium" title="Mon Compte">
+          <i class="fa-regular fa-user text-sm"></i>
+          <span id="auth-btn-label" class="hidden md:inline">Compte</span>
+        </button>
+
         <!-- Wishlist Icon -->
         <button id="wishlist-toggle-btn" class="relative w-10 h-10 rounded-full hover:bg-brand-lightRose/40 flex items-center justify-center text-brand-dark transition-colors" title="Liste de souhaits">
           <i class="fa-regular fa-heart text-base"></i>
@@ -524,6 +530,59 @@
       <button id="close-success-btn" class="w-full py-3.5 rounded-xl bg-brand-rose text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-dark transition-all">
         Retourner à la boutique
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL AUTHENTIFICATION SUPABASE -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-brand-lightRose relative">
+      <button id="close-auth-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-lightRose/40 hover:bg-brand-rose hover:text-white flex items-center justify-center text-brand-dark transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div id="auth-guest-view">
+        <div class="text-center mb-6">
+          <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Espace Client</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-dark mt-1" id="auth-modal-title">Connexion</h3>
+        </div>
+
+        <div class="flex p-1 bg-brand-lightRose/40 rounded-xl mb-5 text-xs font-semibold">
+          <button type="button" id="tab-login" class="flex-1 py-2 rounded-lg bg-brand-rose text-white transition-all">Se connecter</button>
+          <button type="button" id="tab-register" class="flex-1 py-2 rounded-lg text-brand-dark/70 hover:text-brand-rose transition-all">Créer un compte</button>
+        </div>
+
+        <form id="auth-form" class="space-y-3.5">
+          <div id="auth-fullname-group" class="hidden">
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Nom complet</label>
+            <input type="text" id="auth-fullname" placeholder="Ex: Marie Dupont" class="w-full px-4 py-2.5 text-sm rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Email</label>
+            <input type="email" id="auth-email" required placeholder="vous@exemple.com" class="w-full px-4 py-2.5 text-sm rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-dark/70 mb-1">Mot de passe</label>
+            <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 text-sm rounded-xl border border-brand-lightRose focus:outline-none focus:border-brand-rose">
+          </div>
+          <p id="auth-error-msg" class="hidden text-xs text-red-600 font-medium"></p>
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-brand-rose text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-dark transition-all shadow-md">
+            Se connecter
+          </button>
+        </form>
+      </div>
+
+      <div id="auth-user-view" class="hidden text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-brand-rose/10 text-brand-rose flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-bold text-brand-dark" id="auth-user-name">Client</h3>
+          <p class="text-xs text-brand-dark/60" id="auth-user-email"></p>
+        </div>
+        <button id="auth-logout-btn" class="w-full py-3 rounded-xl border border-brand-rose text-brand-rose hover:bg-brand-rose hover:text-white text-xs font-bold uppercase tracking-wider transition-all">
+          Se déconnecter
+        </button>
+      </div>
     </div>
   </div>
 

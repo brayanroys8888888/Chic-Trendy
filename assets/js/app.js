@@ -1,5 +1,6 @@
 import { store } from './dataStore.js';
 import { PaymentGatewayService } from './paymentService.js';
+import { SupabaseService } from './supabaseService.js';
 
 let currentFilters = {
   category: null,
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateWishlistBadge();
   initEventListeners();
   initChristmasSnow();
+  initAuthModal();
 });
 
 function initChristmasSnow() {
@@ -1063,4 +1065,103 @@ function showToast(message) {
   setTimeout(() => {
     toast.remove();
   }, 3000);
+}
+
+function initAuthModal() {
+  const modal = document.getElementById('auth-modal');
+  const openBtn = document.getElementById('auth-toggle-btn');
+  const closeBtn = document.getElementById('close-auth-modal');
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  const fullNameGroup = document.getElementById('auth-fullname-group');
+  const submitBtn = document.getElementById('auth-submit-btn');
+  const modalTitle = document.getElementById('auth-modal-title');
+  const form = document.getElementById('auth-form');
+  const errorMsg = document.getElementById('auth-error-msg');
+  const guestView = document.getElementById('auth-guest-view');
+  const userView = document.getElementById('auth-user-view');
+  const btnLabel = document.getElementById('auth-btn-label');
+
+  if (!modal || !form) return;
+
+  let isRegisterMode = false;
+
+  const setMode = (register) => {
+    isRegisterMode = register;
+    errorMsg?.classList.add('hidden');
+    if (register) {
+      tabRegister?.classList.add('bg-brand-rose', 'text-white');
+      tabRegister?.classList.remove('text-brand-dark/70');
+      tabLogin?.classList.remove('bg-brand-rose', 'text-white');
+      tabLogin?.classList.add('text-brand-dark/70');
+      fullNameGroup?.classList.remove('hidden');
+      if (modalTitle) modalTitle.textContent = 'Créer un compte';
+      if (submitBtn) submitBtn.textContent = 'Créer mon compte';
+    } else {
+      tabLogin?.classList.add('bg-brand-rose', 'text-white');
+      tabLogin?.classList.remove('text-brand-dark/70');
+      tabRegister?.classList.remove('bg-brand-rose', 'text-white');
+      tabRegister?.classList.add('text-brand-dark/70');
+      fullNameGroup?.classList.add('hidden');
+      if (modalTitle) modalTitle.textContent = 'Connexion';
+      if (submitBtn) submitBtn.textContent = 'Se connecter';
+    }
+  };
+
+  openBtn?.addEventListener('click', () => modal.classList.remove('hidden'));
+  closeBtn?.addEventListener('click', () => modal.classList.add('hidden'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  });
+
+  tabLogin?.addEventListener('click', () => setMode(false));
+  tabRegister?.addEventListener('click', () => setMode(true));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg?.classList.add('hidden');
+    const email = document.getElementById('auth-email')?.value.trim();
+    const password = document.getElementById('auth-password')?.value;
+    const fullName = document.getElementById('auth-fullname')?.value.trim();
+
+    try {
+      if (isRegisterMode) {
+        await SupabaseService.signUp(email, password, fullName);
+        showToast('Compte créé ! Vérifiez votre email si la confirmation est activée.');
+      } else {
+        await SupabaseService.signIn(email, password);
+        showToast('Connexion réussie !');
+      }
+      modal.classList.add('hidden');
+      form.reset();
+    } catch (err) {
+      if (errorMsg) {
+        errorMsg.textContent = err.message || 'Erreur d’authentification';
+        errorMsg.classList.remove('hidden');
+      }
+    }
+  });
+
+  document.getElementById('auth-logout-btn')?.addEventListener('click', async () => {
+    await SupabaseService.signOut();
+    showToast('Vous êtes déconnecté.');
+    modal.classList.add('hidden');
+  });
+
+  SupabaseService.onAuthStateChange((user) => {
+    if (user) {
+      guestView?.classList.add('hidden');
+      userView?.classList.remove('hidden');
+      const name = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Client';
+      if (btnLabel) btnLabel.textContent = name;
+      const nameEl = document.getElementById('auth-user-name');
+      const emailEl = document.getElementById('auth-user-email');
+      if (nameEl) nameEl.textContent = name;
+      if (emailEl) emailEl.textContent = user.email || '';
+    } else {
+      guestView?.classList.remove('hidden');
+      userView?.classList.add('hidden');
+      if (btnLabel) btnLabel.textContent = 'Compte';
+    }
+  });
 }

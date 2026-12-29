@@ -45,4 +45,37 @@ export class SupabaseService {
     if (error) return store.getOrders();
     return data;
   }
+
+  // Authentification Supabase
+  static async signUp(email, password, fullName = '') {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName } }
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  static async signIn(email, password) {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    return data;
+  }
+
+  static async signOut() {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+  }
+
+  static async getCurrentUser() {
+    const { data: { user } } = await supabase.auth.getUser();
+    return user;
+  }
+
+  static onAuthStateChange(callback) {
+    return supabase.auth.onAuthStateChange((_event, session) => {
+      callback(session?.user || null);
+    });
+  }
 }
