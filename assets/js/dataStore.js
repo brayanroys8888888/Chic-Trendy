@@ -25,6 +25,25 @@ class DataStore {
     return `${STORAGE_KEYS.WISHLIST}_${this.currentUserId || 'guest'}`;
   }
 
+  getUserProfileKey() {
+    return `chic_trendy_profile_${this.currentUserId || 'guest'}`;
+  }
+
+  getUserProfile() {
+    return JSON.parse(localStorage.getItem(this.getUserProfileKey())) || {
+      customer_name: '',
+      customer_phone: '',
+      shipping_address: ''
+    };
+  }
+
+  saveUserProfile(profile) {
+    const current = this.getUserProfile();
+    const updated = { ...current, ...profile };
+    localStorage.setItem(this.getUserProfileKey(), JSON.stringify(updated));
+    return updated;
+  }
+
   setActiveUser(userId) {
     const nextId = userId || null;
     if (this.currentUserId === nextId) return;

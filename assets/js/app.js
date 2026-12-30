@@ -789,6 +789,12 @@ function initCheckoutModal() {
   const proceedBtn = document.getElementById('btn-proceed-checkout');
   const closeCheckoutBtn = document.getElementById('btn-close-checkout');
   const checkoutForm = document.getElementById('checkout-form');
+  if (checkoutForm) {
+    const profile = store.getUserProfile();
+    if (checkoutForm.customer_name && profile.customer_name) checkoutForm.customer_name.value = profile.customer_name;
+    if (checkoutForm.customer_phone && profile.customer_phone) checkoutForm.customer_phone.value = profile.customer_phone;
+    if (checkoutForm.shipping_address && profile.shipping_address) checkoutForm.shipping_address.value = profile.shipping_address;
+  }
 
   if (proceedBtn) {
     proceedBtn.addEventListener('click', () => {
@@ -894,6 +900,13 @@ async function handleCheckoutSubmit(e) {
 
   const customerName = form.customer_name.value.trim();
   const customerPhone = form.customer_phone.value.trim();
+  const shippingAddress = form.shipping_address ? form.shipping_address.value.trim() : '';
+
+  store.saveUserProfile({
+    customer_name: customerName,
+    customer_phone: customerPhone,
+    shipping_address: shippingAddress
+  });
   const customerEmail = form.customer_email.value.trim();
   const deliveryCity = form.delivery_city.value;
   const deliveryAddress = form.delivery_address.value.trim();
