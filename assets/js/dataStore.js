@@ -13,7 +13,24 @@ const STORAGE_KEYS = {
 
 class DataStore {
   constructor() {
+    this.currentUserId = null;
     this.initStorage();
+  }
+
+  getCartKey() {
+    return `${STORAGE_KEYS.CART}_${this.currentUserId || 'guest'}`;
+  }
+
+  getWishlistKey() {
+    return `${STORAGE_KEYS.WISHLIST}_${this.currentUserId || 'guest'}`;
+  }
+
+  setActiveUser(userId) {
+    const nextId = userId || null;
+    if (this.currentUserId === nextId) return;
+    this.currentUserId = nextId;
+    window.dispatchEvent(new CustomEvent('cart-updated'));
+    window.dispatchEvent(new CustomEvent('wishlist-updated'));
   }
 
   initStorage() {
@@ -29,11 +46,11 @@ class DataStore {
     if (!localStorage.getItem(STORAGE_KEYS.COUPONS)) {
       localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(INITIAL_DATA.coupons));
     }
-    if (!localStorage.getItem(STORAGE_KEYS.CART)) {
-      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify([]));
+    if (!localStorage.getItem(this.getCartKey())) {
+      localStorage.setItem(this.getCartKey(), JSON.stringify([]));
     }
-    if (!localStorage.getItem(STORAGE_KEYS.WISHLIST)) {
-      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify([]));
+    if (!localStorage.getItem(this.getWishlistKey())) {
+      localStorage.setItem(this.getWishlistKey(), JSON.stringify([]));
     }
     if (!localStorage.getItem(STORAGE_KEYS.HERO_SLIDES)) {
       localStorage.setItem(STORAGE_KEYS.HERO_SLIDES, JSON.stringify(INITIAL_DATA.heroSlides || []));
@@ -99,7 +116,7 @@ class DataStore {
 
   // --- PANIER ---
   getCart() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [];
+    return JSON.parse(localStorage.getItem(this.getCartKey())) || [];
   }
 
   addToCart(productId, variantId, quantity = 1) {
@@ -132,7 +149,7 @@ class DataStore {
       });
     }
 
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    localStorage.setItem(this.getCartKey(), JSON.stringify(cart));
     window.dispatchEvent(new CustomEvent('cart-updated', { detail: cart }));
     return cart;
   }
@@ -147,19 +164,19 @@ class DataStore {
         item.quantity = Math.min(quantity, item.maxStock);
       }
     }
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    localStorage.setItem(this.getCartKey(), JSON.stringify(cart));
     window.dispatchEvent(new CustomEvent('cart-updated', { detail: cart }));
     return cart;
   }
 
   clearCart() {
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify([]));
+    localStorage.setItem(this.getCartKey(), JSON.stringify([]));
     window.dispatchEvent(new CustomEvent('cart-updated', { detail: [] }));
   }
 
   // --- WISHLIST (FAVORIS) ---
   getWishlist() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || [];
+    return JSON.parse(localStorage.getItem(this.getWishlistKey())) || [];
   }
 
   getWishlistProducts() {
@@ -176,13 +193,13 @@ class DataStore {
     } else {
       wishlist.push(productId);
     }
-    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+    localStorage.setItem(this.getWishlistKey(), JSON.stringify(wishlist));
     window.dispatchEvent(new CustomEvent('wishlist-updated', { detail: wishlist }));
     return wishlist.includes(productId);
   }
 
   clearWishlist() {
-    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify([]));
+    localStorage.setItem(this.getWishlistKey(), JSON.stringify([]));
     window.dispatchEvent(new CustomEvent('wishlist-updated', { detail: [] }));
   }
 
@@ -328,8 +345,8 @@ class DataStore {
     localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(INITIAL_DATA.categories));
     localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(INITIAL_DATA.orders));
     localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(INITIAL_DATA.coupons));
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify([]));
-    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify([]));
+    localStorage.setItem(this.getCartKey(), JSON.stringify([]));
+    localStorage.setItem(this.getWishlistKey(), JSON.stringify([]));
     localStorage.setItem(STORAGE_KEYS.HERO_SLIDES, JSON.stringify(INITIAL_DATA.heroSlides || []));
     window.location.reload();
   }

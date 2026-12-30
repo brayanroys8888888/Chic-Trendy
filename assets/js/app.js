@@ -1164,6 +1164,10 @@ function initAuthModal() {
   });
 
   SupabaseService.onAuthStateChange((user) => {
+    store.setActiveUser(user?.id || null);
+    updateCartBadge();
+    updateWishlistBadge();
+    renderProducts();
     if (user) {
       guestView?.classList.add('hidden');
       userView?.classList.remove('hidden');
